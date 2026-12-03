@@ -28,7 +28,7 @@
 - Create: `/Users/vikashsingh/Documents/projects/agent-vigil/docs/superpowers/plans/2026-12-03-agent-vigil-implementation.md`
 
 - [x] **Step 1:** Initialize git repository and scaffold `Package.swift`, `.gitignore`, spec, and plan.
-- [ ] **Step 2:** Commit initial scaffold to git.
+- [x] **Step 2:** Commit initial scaffold to git.
 
 ---
 
@@ -39,9 +39,9 @@
 - Create: `Sources/VigilCore/Storage.swift`
 - Create: `Sources/VigilCore/SleepExecutor.swift`
 
-- [ ] **Step 1:** Define `VigilConfig`, `RuntimeState`, `AgentSession`, `BatteryStatus`, `QuotaState`, `QuotaSource`, `PendingSleep`, `CheckpointSummary`, `CheckpointMode`, `PauseReason`, and hook JSON payloads (`HookInput`, `HookOutput`, etc.).
-- [ ] **Step 2:** Implement `VigilStorage` with `AGENT_VIGIL_HOME` override, advisory `flock` lock file, ISO-8601 date coding, and atomic JSON writes + `DistributedNotificationCenter` emitter (`com.agentvigil.stateChanged`).
-- [ ] **Step 3:** Implement `SleepExecuting` protocol and `SystemSleepExecutor` respecting `AGENT_VIGIL_DRY_RUN_SLEEP=1`.
+- [x] **Step 1:** Define `VigilConfig`, `RuntimeState`, `AgentSession`, `BatteryStatus`, `QuotaState`, `QuotaSource`, `PendingSleep`, `CheckpointSummary`, `CheckpointMode`, `PauseReason`, and hook JSON payloads (`HookInput`, `HookOutput`, etc.).
+- [x] **Step 2:** Implement `VigilStorage` with `AGENT_VIGIL_HOME` override, advisory `flock` lock file, ISO-8601 date coding, and atomic JSON writes + `DistributedNotificationCenter` emitter (`com.agentvigil.stateChanged`).
+- [x] **Step 3:** Implement `SleepExecuting` protocol and `SystemSleepExecutor` respecting `AGENT_VIGIL_DRY_RUN_SLEEP=1`.
 
 ---
 
@@ -51,11 +51,11 @@
 - Create: `Tests/VigilCoreTests/BatteryParserTests.swift`
 - Create: `Sources/VigilCore/BatteryReader.swift`
 
-- [ ] **Step 1:** Write failing `BatteryParserTests` covering battery discharging (15%, 16%), AC charging, AC charged, and desktop Mac without battery.
-- [ ] **Step 2:** Run `swift test --filter BatteryParserTests` and confirm failure.
-- [ ] **Step 3:** Implement `BatteryReading` protocol, `BatteryReader.parsePmsetOutput(_:)`, and `SystemBatteryReader` (IOKit `IOPSCopyPowerSourcesInfo` + `pmset -g batt` fallback).
-- [ ] **Step 4:** Re-run `swift test --filter BatteryParserTests` and verify PASS.
-- [ ] **Step 5:** Commit `feat: add BatteryReader with IOKit and pmset parser`.
+- [x] **Step 1:** Write failing `BatteryParserTests` covering battery discharging (15%, 16%), AC charging, AC charged, and desktop Mac without battery.
+- [x] **Step 2:** Run `swift test --filter BatteryParserTests` and confirm failure.
+- [x] **Step 3:** Implement `BatteryReading` protocol, `BatteryReader.parsePmsetOutput(_:)`, and `SystemBatteryReader` (IOKit `IOPSCopyPowerSourcesInfo` + `pmset -g batt` fallback).
+- [x] **Step 4:** Re-run `swift test --filter BatteryParserTests` and verify PASS.
+- [x] **Step 5:** Commit `feat: add BatteryReader with IOKit and pmset parser`.
 
 ---
 
@@ -65,11 +65,11 @@
 - Create: `Tests/VigilCoreTests/QuotaManagerTests.swift`
 - Create: `Sources/VigilCore/QuotaManager.swift`
 
-- [ ] **Step 1:** Write failing `QuotaManagerTests` covering quota error regex detection (`429`, `RESOURCE_EXHAUSTED`, `5-hour`, `weekly`), window auto-reset on expired `resetAt`, and probe JSON parsing.
-- [ ] **Step 2:** Run `swift test --filter QuotaManagerTests` and confirm failure.
-- [ ] **Step 3:** Implement `QuotaManager`.
-- [ ] **Step 4:** Re-run `swift test --filter QuotaManagerTests` and verify PASS.
-- [ ] **Step 5:** Commit `feat: add QuotaManager with error detection, reset windows, and probe runner`.
+- [x] **Step 1:** Write failing `QuotaManagerTests` covering quota error regex detection (`429`, `RESOURCE_EXHAUSTED`, `5-hour`, `weekly`), window auto-reset on expired `resetAt`, and probe JSON parsing.
+- [x] **Step 2:** Run `swift test --filter QuotaManagerTests` and confirm failure.
+- [x] **Step 3:** Implement `QuotaManager`.
+- [x] **Step 4:** Re-run `swift test --filter QuotaManagerTests` and verify PASS.
+- [x] **Step 5:** Commit `feat: add QuotaManager with error detection, reset windows, and probe runner`.
 
 ---
 
@@ -79,11 +79,11 @@
 - Create: `Tests/VigilCoreTests/PolicyEngineTests.swift`
 - Create: `Sources/VigilCore/PolicyEngine.swift`
 
-- [ ] **Step 1:** Write failing `PolicyEngineTests` covering every boundary (`<= 15%` battery vs `16%`, plugged-in ignore, critical `<= 10%` failsafe, `< 15%` 5h quota vs `15.0%`, `< 25%` 1w quota vs `25.0%`, manual pause, grace invocation countdown, checkpoint-ready early termination).
-- [ ] **Step 2:** Run `swift test --filter PolicyEngineTests` and confirm failure.
-- [ ] **Step 3:** Implement `PolicyEngine`.
-- [ ] **Step 4:** Re-run `swift test --filter PolicyEngineTests` and verify PASS.
-- [ ] **Step 5:** Commit `feat: add deterministic PolicyEngine with boundary tests`.
+- [x] **Step 1:** Write failing `PolicyEngineTests` covering every boundary (`<= 15%` battery vs `16%`, plugged-in ignore, critical `<= 10%` failsafe, `< 15%` 5h quota vs `15.0%`, `< 25%` 1w quota vs `25.0%`, manual pause, grace invocation countdown, checkpoint-ready early termination).
+- [x] **Step 2:** Run `swift test --filter PolicyEngineTests` and confirm failure.
+- [x] **Step 3:** Implement `PolicyEngine`.
+- [x] **Step 4:** Re-run `swift test --filter PolicyEngineTests` and verify PASS.
+- [x] **Step 5:** Commit `feat: add deterministic PolicyEngine with boundary tests`.
 
 ---
 
@@ -93,11 +93,11 @@
 - Create: `Tests/VigilCoreTests/CheckpointManagerTests.swift`
 - Create: `Sources/VigilCore/CheckpointManager.swift`
 
-- [ ] **Step 1:** Write failing `CheckpointManagerTests` covering `.agents/CHECKPOINT.md` fallback creation in a git repo + `transcript.jsonl`, non-git directory handling, modification timestamp check, and archive-on-resume.
-- [ ] **Step 2:** Run `swift test --filter CheckpointManagerTests` and confirm failure.
-- [ ] **Step 3:** Implement `CheckpointManager`.
-- [ ] **Step 4:** Re-run `swift test --filter CheckpointManagerTests` and verify PASS.
-- [ ] **Step 5:** Commit `feat: add CheckpointManager for graceful and fallback resume checkpoints`.
+- [x] **Step 1:** Write failing `CheckpointManagerTests` covering `.agents/CHECKPOINT.md` fallback creation in a git repo + `transcript.jsonl`, non-git directory handling, modification timestamp check, and archive-on-resume.
+- [x] **Step 2:** Run `swift test --filter CheckpointManagerTests` and confirm failure.
+- [x] **Step 3:** Implement `CheckpointManager`.
+- [x] **Step 4:** Re-run `swift test --filter CheckpointManagerTests` and verify PASS.
+- [x] **Step 5:** Commit `feat: add CheckpointManager for graceful and fallback resume checkpoints`.
 
 ---
 
@@ -107,11 +107,11 @@
 - Create: `Tests/VigilCoreTests/HookProcessorTests.swift`
 - Create: `Sources/VigilCore/HookProcessor.swift`
 
-- [ ] **Step 1:** Write failing `HookProcessorTests` piping `SessionStart`, `PreInvocation`, `PostToolUse`, and `Stop` JSON payloads through normal run, low-battery graceful pause -> `Stop` sleep scheduling, quota error fallback checkpointing, and next-session checkpoint injection.
-- [ ] **Step 2:** Run `swift test --filter HookProcessorTests` and confirm failure.
-- [ ] **Step 3:** Implement `HookProcessor`.
-- [ ] **Step 4:** Re-run `swift test --filter HookProcessorTests` and verify PASS.
-- [ ] **Step 5:** Commit `feat: add Antigravity HookProcessor lifecycle handler`.
+- [x] **Step 1:** Write failing `HookProcessorTests` piping `SessionStart`, `PreInvocation`, `PostToolUse`, and `Stop` JSON payloads through normal run, low-battery graceful pause -> `Stop` sleep scheduling, quota error fallback checkpointing, and next-session checkpoint injection.
+- [x] **Step 2:** Run `swift test --filter HookProcessorTests` and confirm failure.
+- [x] **Step 3:** Implement `HookProcessor`.
+- [x] **Step 4:** Re-run `swift test --filter HookProcessorTests` and verify PASS.
+- [x] **Step 5:** Commit `feat: add Antigravity HookProcessor lifecycle handler`.
 
 ---
 
@@ -121,11 +121,11 @@
 - Create: `Tests/VigilCoreTests/InstallerTests.swift`
 - Create: `Sources/VigilCore/Installer.swift`
 
-- [ ] **Step 1:** Write failing `InstallerTests` verifying `hooks.json` creation, non-destructive merge preserving existing hooks + backup creation, `/pause` `SKILL.md` installation, status checking, and clean uninstall.
-- [ ] **Step 2:** Run `swift test --filter InstallerTests` and confirm failure.
-- [ ] **Step 3:** Implement `Installer`.
-- [ ] **Step 4:** Re-run `swift test --filter InstallerTests` and verify PASS.
-- [ ] **Step 5:** Commit `feat: add non-destructive Antigravity hooks and /pause skill installer`.
+- [x] **Step 1:** Write failing `InstallerTests` verifying `hooks.json` creation, non-destructive merge preserving existing hooks + backup creation, `/pause` `SKILL.md` installation, status checking, and clean uninstall.
+- [x] **Step 2:** Run `swift test --filter InstallerTests` and confirm failure.
+- [x] **Step 3:** Implement `Installer`.
+- [x] **Step 4:** Re-run `swift test --filter InstallerTests` and verify PASS.
+- [x] **Step 5:** Commit `feat: add non-destructive Antigravity hooks and /pause skill installer`.
 
 ---
 
@@ -134,9 +134,9 @@
 **Files:**
 - Create: `Sources/AgentVigilHook/main.swift`
 
-- [ ] **Step 1:** Implement `session-start`, `pre-invocation`, `post-tool-use`, `stop`, `status`, `pause`, `resume`, `set-quota`, `install`, `uninstall` subcommands.
-- [ ] **Step 2:** Build and test CLI smoke commands with isolated `AGENT_VIGIL_HOME`.
-- [ ] **Step 3:** Commit `feat: implement agent-vigil-hook CLI binary`.
+- [x] **Step 1:** Implement `session-start`, `pre-invocation`, `post-tool-use`, `stop`, `status`, `pause`, `resume`, `set-quota`, `install`, `uninstall` subcommands.
+- [x] **Step 2:** Build and test CLI smoke commands with isolated `AGENT_VIGIL_HOME`.
+- [x] **Step 3:** Commit `feat: implement agent-vigil-hook CLI binary`.
 
 ---
 
@@ -153,12 +153,12 @@
 - Create: `Sources/AgentVigil/AppDelegate.swift`
 - Create: `Sources/AgentVigil/main.swift`
 
-- [ ] **Step 1:** Implement `SleepAssertionManager` (IOKit `IOPMAssertionCreateWithName` with display vs system sleep mode + 10-minute heartbeat TTL release).
-- [ ] **Step 2:** Implement `AppViewModel` bridging storage, battery/probe polling, notifications, countdown timer, and actions.
-- [ ] **Step 3:** Implement `DesignSystem.swift` + SwiftUI views (`PopoverRootView`, `MonitorView`, `SettingsView`) strictly adhering to `design-taste-frontend` visual craft.
-- [ ] **Step 4:** Implement `DemoSnapshots.swift` rendering 7 Light/Dark verification states to `AGENT_VIGIL_SNAPSHOT_DIR`.
-- [ ] **Step 5:** Implement `AppDelegate.swift` and `main.swift` (`NSStatusItem` + `NSPopover`).
-- [ ] **Step 6:** Build `AgentVigil` and commit `feat: implement AgentVigil menu bar app and design-taste-frontend UI`.
+- [x] **Step 1:** Implement `SleepAssertionManager` (IOKit `IOPMAssertionCreateWithName` with display vs system sleep mode + 10-minute heartbeat TTL release).
+- [x] **Step 2:** Implement `AppViewModel` bridging storage, battery/probe polling, notifications, countdown timer, and actions.
+- [x] **Step 3:** Implement `DesignSystem.swift` + SwiftUI views (`PopoverRootView`, `MonitorView`, `SettingsView`) strictly adhering to `design-taste-frontend` visual craft.
+- [x] **Step 4:** Implement `DemoSnapshots.swift` rendering 7 Light/Dark verification states to `AGENT_VIGIL_SNAPSHOT_DIR`.
+- [x] **Step 5:** Implement `AppDelegate.swift` and `main.swift` (`NSStatusItem` + `NSPopover`).
+- [x] **Step 6:** Build `AgentVigil` and commit `feat: implement AgentVigil menu bar app and design-taste-frontend UI`.
 
 ---
 
@@ -168,10 +168,10 @@
 - Create: `scripts/build-app.sh`
 - Create: `README.md`
 
-- [ ] **Step 1:** Write `scripts/build-app.sh` and `README.md`.
-- [ ] **Step 2:** Run `swift test` (verify 100% pass).
-- [ ] **Step 3:** Run `./scripts/build-app.sh` and `codesign --verify --deep dist/AgentVigil.app`.
-- [ ] **Step 4:** Run `DemoSnapshots` with `AGENT_VIGIL_DRY_RUN_SLEEP=1`, copy PNGs to `/Users/vikashsingh/Documents/agent-vigil-snaps/m1-initial/`, and inspect every image visually via `read_file`. Fix any layout/contrast/alignment issues and re-snapshot if needed.
-- [ ] **Step 5:** Run end-to-end hook/CLI smoke suite with `AGENT_VIGIL_HOME` + `AGENT_VIGIL_DRY_RUN_SLEEP=1`.
-- [ ] **Step 6:** Install global hooks and `/pause` skill into `/Users/vikashsingh/.gemini/config/`, verify valid JSON and live `agent-vigil-hook status`.
-- [ ] **Step 7:** Commit final packaging & docs, verify clean `git status`.
+- [x] **Step 1:** Write `scripts/build-app.sh` and `README.md`.
+- [x] **Step 2:** Run `swift test` (verify 100% pass).
+- [x] **Step 3:** Run `./scripts/build-app.sh` and `codesign --verify --deep dist/AgentVigil.app`.
+- [x] **Step 4:** Run `DemoSnapshots` with `AGENT_VIGIL_DRY_RUN_SLEEP=1`, copy PNGs to `/Users/vikashsingh/Documents/agent-vigil-snaps/m1-initial/`, and inspect every image visually via `read_file`. Fix any layout/contrast/alignment issues and re-snapshot if needed.
+- [x] **Step 5:** Run end-to-end hook/CLI smoke suite with `AGENT_VIGIL_HOME` + `AGENT_VIGIL_DRY_RUN_SLEEP=1`.
+- [x] **Step 6:** Install global hooks and `/pause` skill into `/Users/vikashsingh/.gemini/config/`, verify valid JSON and live `agent-vigil-hook status`.
+- [x] **Step 7:** Commit final packaging & docs, verify clean `git status`.
