@@ -145,7 +145,7 @@ public final class AppViewModel: ObservableObject {
 
     public var statusPillTitle: String {
         if countdownSecondsRemaining != nil {
-            return "Sleep pending"
+            return "Sleep"
         }
         if state.manualPauseRequested || primarySession?.checkpointRequestedAt != nil {
             return "Pausing"

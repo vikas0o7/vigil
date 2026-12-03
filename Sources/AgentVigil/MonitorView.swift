@@ -30,7 +30,9 @@ public struct MonitorView: View {
             if let cp = viewModel.state.lastCheckpoint {
                 checkpointCard(cp)
             }
-            actionRow
+            if viewModel.countdownSecondsRemaining == nil {
+                actionRow
+            }
         }
     }
 
@@ -73,15 +75,15 @@ public struct MonitorView: View {
                         .font(.system(size: 12.5))
                         .foregroundStyle(theme.ink)
                     Spacer()
-                    Toggle("", isOn: Binding(
-                        get: { viewModel.config.keepDisplayAwake },
-                        set: { newVal in
-                            viewModel.updateConfig { $0.keepDisplayAwake = newVal }
-                        }
-                    ))
-                    .labelsHidden()
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
+                    VigilSwitch(
+                        isOn: Binding(
+                            get: { viewModel.config.keepDisplayAwake },
+                            set: { newVal in
+                                viewModel.updateConfig { $0.keepDisplayAwake = newVal }
+                            }
+                        ),
+                        theme: theme
+                    )
                 }
             } else {
                 HStack(alignment: .firstTextBaseline) {
@@ -253,7 +255,7 @@ public struct MonitorView: View {
             if isExpanded {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 8) {
-                        Slider(value: $draftQuotaValue, in: 0...100, step: 1)
+                        Slider(value: $draftQuotaValue, in: 0...100)
                             .controlSize(.small)
                             .tint(theme.accent)
 
@@ -265,10 +267,11 @@ public struct MonitorView: View {
 
                     HStack(spacing: 8) {
                         Button("Apply \(Int(draftQuotaValue.rounded()))%") {
+                            let rounded = draftQuotaValue.rounded()
                             if kind == .fiveHour {
-                                viewModel.setFiveHourQuota(draftQuotaValue)
+                                viewModel.setFiveHourQuota(rounded)
                             } else {
-                                viewModel.setWeeklyQuota(draftQuotaValue)
+                                viewModel.setWeeklyQuota(rounded)
                             }
                             expandedQuotaRow = nil
                         }

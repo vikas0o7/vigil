@@ -288,10 +288,10 @@ public struct SettingsView: View {
                 .font(.system(size: 12.5))
                 .foregroundStyle(theme.ink)
             Spacer()
-            Toggle("", isOn: Binding(get: { isOn }, set: onChange))
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
+            VigilSwitch(
+                isOn: Binding(get: { isOn }, set: onChange),
+                theme: theme
+            )
         }
     }
 }

@@ -73,6 +73,7 @@ public struct PopoverRootView: View {
                     } label: {
                         Text(tab.rawValue)
                             .font(.system(size: 11.5, weight: .medium))
+                            .fixedSize(horizontal: true, vertical: false)
                             .foregroundStyle(isSelected ? theme.ink : theme.muted)
                             .padding(.horizontal, 9)
                             .frame(height: 24)
@@ -95,6 +96,7 @@ public struct PopoverRootView: View {
                 RoundedRectangle(cornerRadius: VigilTheme.radiusMd, style: .continuous)
                     .strokeBorder(theme.hairline, lineWidth: 1)
             )
+            .fixedSize(horizontal: true, vertical: false)
         }
     }
 
@@ -116,6 +118,7 @@ public struct PopoverRootView: View {
                 .frame(width: 6, height: 6)
             Text(viewModel.statusPillTitle)
                 .font(.system(size: 11, weight: .medium))
+                .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(theme.muted)
         }
         .padding(.horizontal, 7)
@@ -126,6 +129,7 @@ public struct PopoverRootView: View {
             RoundedRectangle(cornerRadius: VigilTheme.radiusSm, style: .continuous)
                 .strokeBorder(theme.hairline, lineWidth: 1)
         )
+        .fixedSize(horizontal: true, vertical: false)
     }
 
     // MARK: - Contextual Banner

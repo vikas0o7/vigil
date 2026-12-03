@@ -216,3 +216,39 @@ public struct VigilSecondaryButtonStyle: ButtonStyle {
         }
     }
 }
+
+public struct VigilSwitch: View {
+    @Binding public var isOn: Bool
+    public let theme: VigilTheme
+
+    public init(isOn: Binding<Bool>, theme: VigilTheme) {
+        self._isOn = isOn
+        self.theme = theme
+    }
+
+    public var body: some View {
+        Button {
+            withAnimation(.easeOut(duration: 0.12)) {
+                isOn.toggle()
+            }
+        } label: {
+            ZStack(alignment: isOn ? .trailing : .leading) {
+                RoundedRectangle(cornerRadius: VigilTheme.radiusSm, style: .continuous)
+                    .fill(isOn ? theme.accent : theme.trackBg)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: VigilTheme.radiusSm, style: .continuous)
+                            .strokeBorder(isOn ? Color.clear : theme.hairline, lineWidth: 1)
+                    )
+                    .frame(width: 34, height: 18)
+
+                RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                    .fill(Color.white)
+                    .frame(width: 14, height: 14)
+                    .padding(2)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(isOn ? "On" : "Off")
+    }
+}
