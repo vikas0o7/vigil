@@ -6,6 +6,18 @@ public struct InstallStatus: Equatable, Sendable {
     public var hookBinaryPath: String?
     public var hookBinaryExists: Bool
 
+    public init(
+        hooksInstalled: Bool,
+        pauseSkillInstalled: Bool,
+        hookBinaryPath: String? = nil,
+        hookBinaryExists: Bool
+    ) {
+        self.hooksInstalled = hooksInstalled
+        self.pauseSkillInstalled = pauseSkillInstalled
+        self.hookBinaryPath = hookBinaryPath
+        self.hookBinaryExists = hookBinaryExists
+    }
+
     public var isFullyReady: Bool {
         hooksInstalled && pauseSkillInstalled && hookBinaryExists
     }

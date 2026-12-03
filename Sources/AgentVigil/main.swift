@@ -1,5 +1,6 @@
 import AppKit
-import VigilCore
 
-// Menu bar app implementation added in Task 10.
-_ = NSApplication.shared
+let app = NSApplication.shared
+let delegate = MainActor.assumeIsolated { AppDelegate() }
+app.delegate = delegate
+app.run()
